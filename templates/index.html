@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Boston House Price Prediction</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f6fa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        form {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+            width: 100%;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 8px 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        input[type="submit"] {
+            margin-top: 20px;
+            width: 100%;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #0056b3;
+        }
+
+        h3 {
+            text-align: center;
+            color: #28a745;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <form action="/predict" method="post">
+        <h2>Boston House Price Prediction</h2>
+
+        <label>CRIM:</label>
+        <input type="text" name="CRIM">
+
+        <label>ZN:</label>
+        <input type="text" name="ZN">
+
+        <label>INDUS:</label>
+        <input type="text" name="INDUS">
+
+        <label>CHAS:</label>
+        <input type="text" name="CHAS">
+
+        <label>NOX:</label>
+        <input type="text" name="NOX">
+
+        <label>RM:</label>
+        <input type="text" name="RM">
+
+        <label>AGE:</label>
+        <input type="text" name="AGE">
+
+        <label>DIS:</label>
+        <input type="text" name="DIS">
+
+        <label>RAD:</label>
+        <input type="text" name="RAD">
+
+        <label>TAX:</label>
+        <input type="text" name="TAX">
+
+        <label>PTRATIO:</label>
+        <input type="text" name="PTRATIO">
+
+        <label>B:</label>
+        <input type="text" name="B">
+
+        <label>LSTAT:</label>
+        <input type="text" name="LSTAT">
+
+        <input type="submit" value="Predict">
+        
+        {% if prediction_text %}
+            <h3>{{ prediction_text }}</h3>
+        {% endif %}
+    </form>
+
+</body>
+</html>
